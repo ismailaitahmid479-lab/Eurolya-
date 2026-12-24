@@ -8,6 +8,7 @@ interface HeroSectionProps {
 }
 
 interface HeroSlide {
+  id: string;
   productId: string;
   image: string;
   eyebrow: string;
@@ -20,6 +21,7 @@ const SLIDE_DURATION_MS = 5500;
 
 const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'creme-studio',
     productId: 'creme-eclat',
     image: '/src/assets/images/hero_banner_creme_1797898723004.jpg',
     eyebrow: 'عناية يومية بسيطة · 6 مستحضرات أصلية',
@@ -29,6 +31,27 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: 'كريم celimax المرطب والمفتّح للبشرة على حجر الترافرتين في ضوء الصباح',
   },
   {
+    id: 'creme-daily',
+    productId: 'creme-eclat',
+    image: '/src/assets/images/hero_banner_creme_daily_1798135444412.jpg',
+    eyebrow: 'روتين الصباح والمساء · قوام لطيف',
+    headline: 'ترطيب يومي يمنحك بشرة صافية.',
+    subtitle:
+      'ضعيه كآخر خطوة في روتينك الصباحي والمسائي، أو بطبقة أغنى ليلاً لإشراقة ناعمة ومتجانسة.',
+    alt: 'تطبيق كريم celimax المرطب والمفتّح للبشرة وقوامه الكريمي الناعم',
+  },
+  {
+    id: 'creme-glow',
+    productId: 'creme-eclat',
+    image: '/src/assets/images/hero_banner_creme_glow_1798135448812.jpg',
+    eyebrow: 'تفتيح وتوحيد اللون · نياسيناميد 5%',
+    headline: 'استيقظي على بشرة أكثر إشراقة.',
+    subtitle:
+      'تركيبة فعّالة بـ 5% نياسيناميد و5% حمض الترانيكساميك للتخفيف من البقع وتنعيم ملمس المسام.',
+    alt: 'بشرة مشرقة وناعمة مع كريم celimax لتفتيح البشرة وتوحيد لونها',
+  },
+  {
+    id: 'masque-night',
     productId: 'masque-collagene',
     image: '/src/assets/images/hero_banner_masque_1797898724060.jpg',
     eyebrow: 'روتين ليلي · كولاجين وسيراميد NP',
@@ -38,6 +61,7 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: 'ماسك الكولاجين الليلي medicube مع فرشاة السيليكون على رخام عاجي',
   },
   {
+    id: 'baume-pdrn',
     productId: 'baume-pdrn',
     image: '/src/assets/images/hero_banner_baume_1797898723773.jpg',
     eyebrow: 'لمسة يومية عملية · 5% فوليوفيلين',
@@ -91,10 +115,10 @@ export function HeroSection({
         <div className="relative w-full aspect-[16/10] sm:aspect-[16/8] lg:aspect-auto lg:h-[600px] overflow-hidden">
           {HERO_SLIDES.map((slide, index) => {
             const isActive = index === activeIndex;
-            const hasError = failedSlides[slide.productId];
+            const hasError = failedSlides[slide.id];
             return (
               <div
-                key={slide.productId}
+                key={slide.id}
                 aria-hidden={!isActive}
                 className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
                   isActive ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
@@ -102,12 +126,12 @@ export function HeroSection({
               >
                 {!hasError ? (
                   <img
-                    key={`${slide.productId}-${isActive ? 'active' : 'idle'}`}
+                    key={`${slide.id}-${isActive ? 'active' : 'idle'}`}
                     src={slide.image}
                     alt={slide.alt}
                     referrerPolicy="no-referrer"
                     onError={() =>
-                      setFailedSlides((prev) => ({ ...prev, [slide.productId]: true }))
+                      setFailedSlides((prev) => ({ ...prev, [slide.id]: true }))
                     }
                     className={`w-full h-full object-cover object-right lg:object-[72%_center] contrast-[1.04] saturate-[1.08] ${
                       isActive && !isPaused ? 'animate-hero-kenburns' : ''
@@ -199,7 +223,7 @@ export function HeroSection({
                   const isActive = index === activeIndex;
                   return (
                     <button
-                      key={slide.productId}
+                      key={slide.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
@@ -214,7 +238,7 @@ export function HeroSection({
                       >
                         0{index + 1}
                       </span>
-                      <span className="relative block w-12 h-[3px] bg-[#24161A]/20 overflow-hidden rounded-full">
+                      <span className="relative block w-9 h-[3px] bg-[#24161A]/20 overflow-hidden rounded-full">
                         {isActive && (
                           <span
                             key={`progress-d-${activeIndex}-${isPaused ? 'paused' : 'run'}`}
@@ -266,7 +290,7 @@ export function HeroSection({
                 const isActive = index === activeIndex;
                 return (
                   <button
-                    key={slide.productId}
+                    key={slide.id}
                     type="button"
                     aria-label={`عرض المنتج ${index + 1}`}
                     onClick={() => setActiveIndex(index)}
